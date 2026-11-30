@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d12"><title>TRADIX AI — Demo Trading</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="#"><span class="logo">T</span><span><b>TRADIX <i>AI</i></b><small>TRADING TERMINAL</small></span></a>
+  <div class="navtitle">القائمة الرئيسية</div>
+  <button class="nav active" data-view="dashboard">◫　نظرة عامة</button>
+  <button class="nav" data-view="markets">⌁　الأسواق</button>
+  <button class="nav" data-view="bot">◉　بوت التداول</button>
+  <button class="nav" data-view="history">▤　سجل الصفقات</button>
+  <div class="sidefoot"><span class="dot"></span> وضع تجريبي <small>TRADIX AI V1.0</small></div>
+</aside>
+<main>
+<header><div><small class="muted">مساحة التداول / DEMO</small><h1 id="heading">لوحة التداول</h1></div><div class="topright"><span class="demo">● حساب تجريبي</span><span class="avatar">TA</span></div></header>
+<div class="risk"><b>تنبيه:</b> هذه نسخة محاكاة. لا توجد أرباح مضمونة ولا يتم تنفيذ صفقات حقيقية. بيانات الأسعار عامة وقد تتأخر.</div>
+
+<section id="dashboard" class="view">
+  <div class="welcome">
+    <div><small class="eyebrow">YOUR DEMO PORTFOLIO</small><h2>تداول بذكاء.<br><em>اختبر استراتيجيتك.</em></h2><p>تابع السوق واختبر أفكار التداول بأموال افتراضية دون المخاطرة برأس مالك.</p></div>
+    <div class="orb"><span>TRADIX</span><b>AI</b><small>DEMO TERMINAL</small></div>
+  </div>
+  <div class="stats">
+    <article class="stat"><span>الرصيد التجريبي</span><strong id="balance">10,000.00 <small>USDT</small></strong><small>قيمة المحفظة الافتراضية</small></article>
+    <article class="stat"><span>صافي نتائج المحاكاة</span><strong id="pnl">+0.00 <small>USDT</small></strong><small>منذ بدء التجربة</small></article>
+    <article class="stat"><span>عدد الصفقات</span><strong id="trade-count">0</strong><small>صفقات مسجلة</small></article>
+  </div>
+  <div class="columns">
+    <article class="panel"><div class="panelhead"><div><h3>مراقبة السوق</h3><p>أسعار عامة من Bybit Spot</p></div><span class="live">LIVE</span></div><div id="market-list" class="marketlist">جارٍ تحميل الأسعار...</div><button class="textbtn" data-goto="markets">عرض جميع الأسواق ←</button></article>
+    <article class="panel"><div class="panelhead"><div><h3>مركز البوت</h3><p>التحكم في المحاكاة</p></div><span id="bot-pill" class="status stopped">متوقف</span></div>
+      <label>زوج التداول</label><select id="pair"><option value="BTCUSDT">BTC / USDT</option><option value="ETHUSDT">ETH / USDT</option><option value="SOLUSDT">SOL / USDT</option><option value="BNBUSDT">BNB / USDT</option></select>
+      <label>استراتيجية التحليل</label><select id="strategy"><option>RSI + MACD</option><option>Moving Average</option><option>Trend Following</option><option>Scalping (Demo)</option></select>
+      <label>حجم الصفقة USDT</label><input id="amount" type="number" min="5" max="1000" value="100">
+      <div class="btnrow"><button id="start" class="btn primary">تشغيل البوت</button><button id="stop" class="btn secondary">إيقاف</button></div>
+      <p class="hint" id="bot-message">البوت متوقف. التشغيل هنا يفعّل وضع المحاكاة فقط.</p>
+    </article>
+  </div>
+</section>
+
+<section id="markets" class="view hidden">
+ <article class="panel"><div class="panelhead"><div><h3>الأسواق الرقمية</h3><p>بيانات أسعار عامة من Bybit</p></div><button class="btn secondary" id="refresh">تحديث الأسعار</button></div><div id="all-markets" class="marketlist">جارٍ تحميل الأسعار...</div></article>
+</section>
+
+<section id="bot" class="view hidden">
+ <div class="columns">
+  <article class="panel"><h3>إعدادات البوت</h3><p>اختر زوجاً واستراتيجية وحجم الصفقة من لوحة التحكم.</p><div class="setting"><span>نوع الحساب</span><b>DEMO / VIRTUAL</b></div><div class="setting"><span>التنفيذ الحقيقي</span><b class="red">معطّل</b></div><div class="setting"><span>محرك الإشارات</span><b>واجهة تجريبية</b></div><div class="setting"><span>حفظ البيانات</span><b>Local Storage</b></div></article>
+  <article class="panel"><h3>حالة البوت</h3><div class="bigstatus" id="bot-detail">متوقف</div><p id="bot-detail-msg">لم يتم تشغيل وضع المحاكاة.</p><button class="btn primary" data-goto="dashboard">العودة إلى لوحة التداول</button></article>
+ </div>
+</section>
+
+<section id="history" class="view hidden">
+ <article class="panel"><div class="panelhead"><div><h3>سجل الصفقات</h3><p>عمليات محاكاة محفوظة على هذا المتصفح</p></div><button class="btn secondary" id="reset">إعادة ضبط الحساب</button></div>
+ <div class="tablewrap"><table><thead><tr><th>الزوج</th><th>الاتجاه</th><th>المبلغ</th><th>نتيجة المحاكاة</th><th>التاريخ</th></tr></thead><tbody id="history-body"><tr><td colspan="5" class="empty">لا توجد صفقات بعد.</td></tr></tbody></table></div></article>
+</section>
+<footer>TRADIX AI © 2026 <span>منصة تجريبية مستقلة — غير تابعة لـ Bybit</span></footer>
+</main></div>
+<script src="app.js"></script>
+</body></html>
